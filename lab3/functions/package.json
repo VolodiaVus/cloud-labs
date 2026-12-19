@@ -1,0 +1,1 @@
+{"name":"cloud-labs-sensors","version":"1.0.0","private":true,"type":"module","dependencies":{"@aws-sdk/client-sqs":"3.922.0","pg":"8.13.3"},"scripts":{"test":"node --test"}}

@@ -3,5 +3,6 @@ node_modules/
 .terraform/
 *.tfstate*
 *.tfplan
+terraform/app/lab3-functions.zip
 *.tfvars
 !*.tfvars.example

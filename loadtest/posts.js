@@ -3,6 +3,7 @@ import { check, sleep } from 'k6';
 
 const base = (__ENV.BASE_URL || 'http://localhost:3000').replace(/\/$/, '');
 const users = Number(__ENV.USERS || 10);
+const cacheHeaders = __ENV.CACHE_MODE === 'off' ? { 'Cache-Control': 'no-cache' } : {};
 export const options = {
   stages: [
     { duration: '3m', target: users },
@@ -25,7 +26,7 @@ export default function (data) {
   const id = created.json('id');
   for (let i = 0; i < 9; i++) {
     const path = i % 3 === 0 ? `/posts/${id}` : i % 3 === 1 ? `/authors/${data.authorId}` : '/posts';
-    check(http.get(base + path), { 'read succeeds': (r) => r.status === 200 });
+    check(http.get(base + path, { headers: cacheHeaders }), { 'read succeeds': (r) => r.status === 200 });
   }
   sleep(1);
 }

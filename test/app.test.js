@@ -32,5 +32,11 @@ test('HTTP endpoints validate inputs and return database results', async (t) => 
   assert.equal((await fetch(base + '/posts/nope')).status, 400);
   assert.equal((await fetch(base + '/posts/42')).status, 404);
   assert.deepEqual(await (await fetch(base + '/posts')).json(), []);
+  assert.equal((await fetch(base + '/posts')).headers.get('x-cache'), 'HIT');
+  assert.equal((await fetch(base + '/posts', { headers: { 'Cache-Control': 'no-cache' } })).headers.get('x-cache'), 'BYPASS');
+  const metrics = await (await fetch(base + '/metrics/cache')).json();
+  assert.equal(metrics.hits, 1);
+  assert.equal(metrics.misses, 1);
+  assert.equal(metrics.bypasses, 1);
   assert.ok(calls.some(({ params }) => params?.[0] === 'Олена'));
 });

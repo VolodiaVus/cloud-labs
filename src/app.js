@@ -2,6 +2,8 @@ import express from 'express';
 
 export function createApp(pool) {
   const app = express();
+  const cache = { value: null, expiresAt: 0, hits: 0, misses: 0, bypasses: 0, databaseReads: 0 };
+  const cacheEnabled = process.env.CACHE_ENABLED !== 'false';
   app.use(express.json({ limit: '32kb' }));
 
   app.get('/health', async (_req, res, next) => {
@@ -47,9 +49,23 @@ export function createApp(pool) {
 
   app.get('/posts', async (_req, res, next) => {
     try {
+      const bypass = !cacheEnabled || _req.get('Cache-Control') === 'no-cache';
+      if (!bypass && cache.value && Date.now() < cache.expiresAt) {
+        cache.hits++;
+        res.set('X-Cache', 'HIT');
+        return res.json(cache.value);
+      }
+      if (bypass) cache.bypasses++; else cache.misses++;
+      cache.databaseReads++;
       const result = await pool.query('SELECT id, author_id, title, body, created_at FROM posts ORDER BY created_at DESC, id DESC LIMIT 50');
+      if (!bypass) { cache.value = result.rows; cache.expiresAt = Date.now() + 30000; }
+      res.set('X-Cache', bypass ? 'BYPASS' : 'MISS');
       res.json(result.rows);
     } catch (error) { next(error); }
+  });
+
+  app.get('/metrics/cache', (_req, res) => {
+    res.json({ enabled: cacheEnabled, hits: cache.hits, misses: cache.misses, bypasses: cache.bypasses, databaseReads: cache.databaseReads, ttlSeconds: 30 });
   });
 
   app.get('/posts/:id', async (req, res, next) => {

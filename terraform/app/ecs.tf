@@ -10,6 +10,10 @@ resource "aws_cloudwatch_log_group" "app" {
 }
 resource "aws_ecs_cluster" "main" {
   name = "cloud-labs"
+  setting {
+    name  = "containerInsights"
+    value = "enabled"
+  }
 }
 resource "aws_iam_role" "execution" {
   name = "cloud-labs-ecs-execution"
@@ -77,6 +81,6 @@ resource "aws_ecs_service" "app" {
   }
   depends_on = [aws_lb_listener.http, aws_iam_role_policy_attachment.execution, aws_iam_role_policy.execution_secrets]
   # Subsequent image revisions are registered by GitHub Actions.
-  lifecycle { ignore_changes = [task_definition] }
+  lifecycle { ignore_changes = [task_definition, desired_count] }
 }
 output "ecr_repository_url" { value = aws_ecr_repository.app.repository_url }

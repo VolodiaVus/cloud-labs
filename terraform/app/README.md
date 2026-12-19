@@ -4,7 +4,7 @@ Terraform створює VPC, дві публічні та дві приватн
 
 ## Розгортання
 
-Потрібні AWS CLI з доступом до проєкту, Docker, Terraform і підтверджений бюджет. Окремий Terraform-проєкт бюджету — у `../budget`. Створіть локальний `terraform.tfvars` з `db_password = "..."`: 20–64 випадкових літер і цифр. Не комітьте цей файл чи стан Terraform — вони містять пароль.
+Потрібні AWS CLI з доступом до проєкту, Docker, Terraform і підтверджений бюджет. Окремий Terraform-проєкт бюджету — у `../budget`. Створіть локальний `terraform.tfvars` з `db_password = "..."` (20–64 випадкових літер і цифр) та `alert_email = "..."`. Не комітьте цей файл чи стан Terraform — вони містять пароль.
 
 ```powershell
 $env:AWS_PROFILE = 'cloud-labs'

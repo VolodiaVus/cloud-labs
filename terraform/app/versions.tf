@@ -31,5 +31,5 @@ variable "db_password" {
 variable "image_tag" {
   type        = string
   default     = "bootstrap"
-  description = "Initial image tag. GitHub Actions replaces the task definition after deployment."
+  description = "Initial image tag built by Terraform. GitHub Actions replaces it on later deployments."
 }

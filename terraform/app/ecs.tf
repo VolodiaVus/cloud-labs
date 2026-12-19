@@ -4,6 +4,19 @@ resource "aws_ecr_repository" "app" {
   force_delete         = true
   image_scanning_configuration { scan_on_push = true }
 }
+resource "terraform_data" "bootstrap_image" {
+  triggers_replace = [aws_ecr_repository.app.arn, var.image_tag]
+  provisioner "local-exec" {
+    command     = "node bootstrap-image.cjs"
+    working_dir = path.module
+    environment = {
+      BOOTSTRAP_REPOSITORY = aws_ecr_repository.app.name
+      BOOTSTRAP_IMAGE      = aws_ecr_repository.app.repository_url
+      BOOTSTRAP_REGION     = var.region
+      BOOTSTRAP_TAG        = var.image_tag
+    }
+  }
+}
 resource "aws_cloudwatch_log_group" "app" {
   name              = "/ecs/cloud-labs-api"
   retention_in_days = 7
@@ -60,6 +73,7 @@ resource "aws_ecs_task_definition" "app" {
       }
     }
   }])
+  depends_on = [terraform_data.bootstrap_image]
 }
 resource "aws_ecs_service" "app" {
   name                              = "cloud-labs-api"

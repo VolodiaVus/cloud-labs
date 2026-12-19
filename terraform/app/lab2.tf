@@ -18,7 +18,7 @@ resource "aws_appautoscaling_policy" "requests" {
   scalable_dimension = aws_appautoscaling_target.app.scalable_dimension
   service_namespace  = aws_appautoscaling_target.app.service_namespace
   target_tracking_scaling_policy_configuration {
-    target_value       = 1000
+    target_value       = 300
     scale_out_cooldown = 60
     scale_in_cooldown  = 120
     predefined_metric_specification {

@@ -6,11 +6,12 @@ resource "aws_lb" "app" {
   subnets            = aws_subnet.public[*].id
 }
 resource "aws_lb_target_group" "app" {
-  name        = "cloud-labs-api"
-  port        = 3000
-  protocol    = "HTTP"
-  target_type = "ip"
-  vpc_id      = aws_vpc.main.id
+  name                 = "cloud-labs-api"
+  port                 = 3000
+  protocol             = "HTTP"
+  target_type          = "ip"
+  vpc_id               = aws_vpc.main.id
+  deregistration_delay = 30
   health_check {
     path                = "/health"
     matcher             = "200"

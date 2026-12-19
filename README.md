@@ -2,6 +2,8 @@
 
 REST API з PostgreSQL, сценарій навантаження у `loadtest/` та емулятор датчиків у `lab3/emulator/`. Інфраструктура AWS описана у `terraform/app/`, а незалежний бюджет — у `terraform/budget/`. GitHub Actions у `.github/workflows/` збирає образ і розгортає його через OIDC.
 
+Публічна адреса під час роботи лабораторної: http://cloud-labs-alb-709387510.eu-north-1.elb.amazonaws.com (після видалення ресурсів перестане працювати).
+
 ## Локальний запуск
 
 Потрібні Docker Desktop і Docker Compose. У PowerShell з каталогу проєкту:

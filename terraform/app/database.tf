@@ -24,5 +24,5 @@ resource "aws_db_instance" "main" {
 resource "aws_ssm_parameter" "database_url" {
   name  = "/cloud-labs/database-url"
   type  = "SecureString"
-  value = "postgresql://postsadmin:${var.db_password}@${aws_db_instance.main.address}:5432/posts?sslmode=require"
+  value = "postgresql://postsadmin:${var.db_password}@${aws_db_instance.main.address}:5432/posts?sslmode=verify-full"
 }

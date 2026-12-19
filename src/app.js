@@ -7,7 +7,7 @@ export function createApp(pool) {
   app.get('/health', async (_req, res, next) => {
     try {
       await pool.query('SELECT 1');
-      res.json({ status: 'ok' });
+      res.json({ status: 'ok', version: '1.1.0' });
     } catch (error) { next(error); }
   });
 
